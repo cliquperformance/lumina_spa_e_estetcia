@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Spa & Estética - Bem-estar e Relaxamento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Playfair Display', serif;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        .hero-overlay {
+            background-color: rgba(107, 142, 35, 0.3);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .fade-in {
+            opacity: 0;
+            transition: opacity 0.6s ease-in;
+        }
+        .fade-in.visible {
+            opacity: 1;
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        @media (max-width: 768px) {
+            .parallax {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#F5F5DC]">
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/5511999999999" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white bg-opacity-90 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-[#6B8E23]">Lumina</span>
+                    <span class="text-2xl font-light text-gray-600 ml-1">Spa & Estética</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#inicio" class="text-[#6B8E23] hover:text-[#556B2F] px-3 py-2 font-medium">Início</a>
+                        <a href="#servicos" class="text-gray-600 hover:text-[#6B8E23] px-3 py-2 font-medium">Serviços</a>
+                        <a href="#aromaterapia" class="text-gray-600 hover:text-[#6B8E23] px-3 py-2 font-medium">Aromaterapia</a>
+                        <a href="#depoimentos" class="text-gray-600 hover:text-[#6B8E23] px-3 py-2 font-medium">Depoimentos</a>
+                        <a href="#faq" class="text-gray-600 hover:text-[#6B8E23] px-3 py-2 font-medium">FAQ</a>
+                        <a href="#contato" class="text-gray-600 hover:text-[#6B8E23] px-3 py-2 font-medium">Contato</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-gray-600 hover:text-[#6B8E23] focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" class="block px-3 py-2 text-base font-medium text-[#6B8E23]">Início</a>
+                <a href="#servicos" class="block px-3 py-2 text-base font-medium text-gray-600 hover:text-[#6B8E23]">Serviços</a>
+                <a href="#aromaterapia" class="block px-3 py-2 text-base font-medium text-gray-600 hover:text-[#6B8E23]">Aromaterapia</a>
+                <a href="#depoimentos" class="block px-3 py-2 text-base font-medium text-gray-600 hover:text-[#6B8E23]">Depoimentos</a>
+                <a href="#faq" class="block px-3 py-2 text-base font-medium text-gray-600 hover:text-[#6B8E23]">FAQ</a>
+                <a href="#contato" class="block px-3 py-2 text-base font-medium text-gray-600 hover:text-[#6B8E23]">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <video autoplay loop muted playsinline class="hero-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-receiving-a-facial-massage-39806-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="relative z-10 px-4 text-center max-w-4xl mx-auto fade-in">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">Bem-vindo à Lumina Spa & Estética</h1>
+            <p class="text-xl md:text-2xl text-white mb-8">Onde o bem-estar encontra a natureza em um refúgio de tranquilidade e rejuvenescimento.</p>
+            <a href="#servicos" class="inline-block bg-[#6B8E23] hover:bg-[#556B2F] text-white font-medium py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                Descubra Nossos Serviços
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#6B8E23] mb-4">Nossos Serviços Exclusivos</h2>
+                <div class="w-24 h-1 bg-[#6B8E23] mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Oferecemos tratamentos personalizados que harmonizam corpo, mente e espírito, utilizando ingredientes naturais e técnicas especializadas.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Service 1 -->
+                <div class="service-card bg-[#F5F5DC] rounded-lg overflow-hidden shadow-md transition duration-500 ease-in-out fade-in">
+                    <div class="p-6">
+                        <div class="text-[#6B8E23] text-4xl mb-4">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Tratamentos Faciais</h3>
+                        <p class="text-gray-600">Limpeza de pele profunda, hidratação facial com produtos orgânicos e terapias anti-idade com resultados visíveis.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-[#F5F5DC] rounded-lg overflow-hidden shadow-md transition duration-500 ease-in-out fade-in">
+                    <div class="p-6">
+                        <div class="text-[#6B8E23] text-4xl mb-4">
+                            <i class="fas fa-massage"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Massoterapia</h3>
+                        <p class="text-gray-600">Técnicas de massagem relaxante, desportiva e terapêutica para alívio de tensões e dores musculares.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-[#F5F5DC] rounded-lg overflow-hidden shadow-md transition duration-500 ease-in-out fade-in">
+                    <div class="p-6">
+                        <div class="text-[#6B8E23] text-4xl mb-4">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Terapias Holísticas</h3>
+                        <p class="text-gray-600">Reiki, cristaloterapia e meditação guiada para equilíbrio energético e bem-estar emocional.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-[#F5F5DC] rounded-lg overflow-hidden shadow-md transition duration-500 ease-in-out fade-in">
+                    <div class="p-6">
+                        <div class="text-[#6B8E23] text-4xl mb-4">
+                            <i class="fas fa-hand-holding-water"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Tratamentos Corporais</h3>
+                        <p class="text-gray-600">Esfoliações, envoltórios e drenagem linfática para revitalização e desintoxicação da pele.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card bg-[#F5F5DC] rounded-lg overflow-hidden shadow-md transition duration-500 ease-in-out fade-in">
+                    <div class="p-6">
+                        <div class="text-[#6B8E23] text-4xl mb-4">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Terapia com Pedras Quentes</h3>
+                        <p class="text-gray-600">Massagem profunda com pedras vulcânicas aquecidas para relaxamento muscular e equilíbrio energético.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card bg-[#F5F5DC] rounded-lg overflow-hidden shadow-md transition duration-500 ease-in-out fade-in">
+                    <div class="p-6">
+                        <div class="text-[#6B8E23] text-4xl mb-4">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Hidroterapia</h3>
+                        <p class="text-gray-600">Banhos terapêuticos com sais minerais, algas e óleos essenciais para relaxamento e revitalização.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aromatherapy Highlight -->
+    <section id="aromaterapia" class="py-20 parallax" style="background-image: url('https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white bg-opacity-90 rounded-lg p-8 md:p-12 max-w-4xl mx-auto fade-in">
+                <h2 class="text-3xl font-bold text-[#6B8E23] mb-6">Aromaterapia Personalizada</h2>
+                <p class="text-gray-700 mb-6">Na Lumina Spa, acreditamos no poder transformador dos óleos essenciais. Nossos terapeutas criam blends exclusivos para cada cliente, combinando propriedades terapêuticas com aromas que acalmam, revigoram ou equilibram conforme suas necessidades.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="text-xl font-semibold text-[#6B8E23] mb-2">Óleos Relaxantes</h3>
+                        <p class="text-gray-600">Lavanda, camomila e bergamota para reduzir o estresse e promover sono tranquilo.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-[#6B8E23] mb-2">Óleos Revigorantes</h3>
+                        <p class="text-gray-600">Hortelã-pimenta, alecrim e limão para aumentar a energia e concentração.</p>
+                    </div>
+                </div>
+                <a href="#contato" class="inline-block bg-[#6B8E23] hover:bg-[#556B2F] text-white font-medium py-2 px-6 rounded-full transition duration-300">
+                    Agende sua Sessão
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Massage Highlight -->
+    <section class="py-20 bg-[#F5F5DC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10 fade-in">
+                    <h2 class="text-3xl font-bold text-[#6B8E23] mb-6">Massagem Terapêutica</h2>
+                    <p class="text-gray-700 mb-6">Nossas técnicas de massagem combinam conhecimentos ocidentais e orientais para oferecer alívio imediato e benefícios duradouros. Cada sessão é adaptada às suas necessidades específicas.</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <span class="text-[#6B8E23] mr-2">✓</span>
+                            <span class="text-gray-700">Alívio de tensões musculares e dores crônicas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#6B8E23] mr-2">✓</span>
+                            <span class="text-gray-700">Melhora na circulação sanguínea e linfática</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#6B8E23] mr-2">✓</span>
+                            <span class="text-gray-700">Redução do estresse e ansiedade</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#6B8E23] mr-2">✓</span>
+                            <span class="text-gray-700">Promoção do equilíbrio emocional</span>
+                        </li>
+                    </ul>
+                    <a href="#contato" class="inline-block bg-[#6B8E23] hover:bg-[#556B2F] text-white font-medium py-2 px-6 rounded-full transition duration-300">
+                        Experimente Agora
+                    </a>
+                </div>
+                <div class="md:w-1/2 fade-in">
+                    <div class="relative rounded-lg overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Massagem terapêutica" class="w-full h-auto">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#6B8E23] to-transparent opacity-30"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="depoimentos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#6B8E23] mb-4">O Que Nossos Clientes Dizem</h2>
+                <div class="w-24 h-1 bg-[#6B8E23] mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Experiências reais de transformação e bem-estar compartilhadas por quem já viveu a essência Lumina.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-[#F5F5DC] p-6 rounded-lg shadow-sm fade-in">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Ana Carolina" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Ana Carolina</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"A massagem com pedras quentes foi transformadora! Senti meu corpo relaxar como nunca antes. O ambiente é incrivelmente acolhedor e os terapeutas são muito atenciosos."</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-[#F5F5DC] p-6 rounded-lg shadow-sm fade-in">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ricardo" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Ricardo</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Como atleta, sofria com dores musculares constantes. As sessões de massoterapia na Lumina mudaram minha vida. Recuperação mais rápida e melhor desempenho nos treinos."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-[#F5F5DC] p-6 rounded-lg shadow-sm fade-in">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Mariana" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Mariana</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"A experiência de aromaterapia foi única. O blend criado especialmente para mim ajudou a controlar minha ansiedade. Já recomendei para todas minhas amigas!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-[#F5F5DC]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#6B8E23] mb-4">Perguntas Frequentes</h2>
+                <div class="w-24 h-1 bg-[#6B8E23] mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600">Tire suas dúvidas sobre nossos serviços e procedimentos.</p>
+            </div>
+            
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden fade-in">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                        <h3 class="font-bold text-gray-800">Qual a duração média de uma sessão?</h3>
+                        <i class="fas fa-chevron-down text-[#6B8E23] transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <div class="pb-6 text-gray-600">
+                            <p>A duração varia conforme o tratamento escolhido. Nossas sessões padrão têm duração de 60 minutos, mas oferecemos opções de 30 minutos para tratamentos específicos e de 90 ou 120 minutos para experiências mais completas.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden fade-in">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                        <h3 class="font-bold text-gray-800">Preciso agendar com antecedência?</h3>
+                        <i class="fas fa-chevron-down text-[#6B8E23] transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <div class="pb-6 text-gray-600">
+                            <p>Recomendamos agendamento prévio, especialmente para fins de semana e feriados. Para maior comodidade, aceitamos reservas com até 3 meses de antecedência através de nosso site ou WhatsApp.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden fade-in">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                        <h3 class="font-bold text-gray-800">Há contraindicações para os tratamentos?</h3>
+                        <i class="fas fa-chevron-down text-[#6B8E23] transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <div class="pb-6 text-gray-600">
+                            <p>Alguns tratamentos podem ter restrições para gestantes, pessoas com condições médicas específicas ou alergias. Nossa equipe realiza uma breve avaliação antes de cada sessão para garantir sua segurança e conforto.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden fade-in">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                        <h3 class="font-bold text-gray-800">Qual a política de cancelamento?</h3>
+                        <i class="fas fa-chevron-down text-[#6B8E23] transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <div class="pb-6 text-gray-600">
+                            <p>Pedimos que cancelamentos ou reagendamentos sejam feitos com pelo menos 24 horas de antecedência. Cancelamentos em cima da hora podem estar sujeitos a cobrança parcial.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden fade-in">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                        <h3 class="font-bold text-gray-800">Oferecem pacotes ou programas de fidelidade?</h3>
+                        <i class="fas fa-chevron-down text-[#6B8E23] transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <div class="pb-6 text-gray-600">
+                            <p>Sim! Temos programas de fidelidade com benefícios exclusivos e pacotes de tratamentos com descontos especiais. Consulte nossa equipe para conhecer as opções disponíveis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#6B8E23] mb-4">Entre em Contato</h2>
+                <div class="w-24 h-1 bg-[#6B8E23] mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Estamos à disposição para esclarecer dúvidas, receber sugestões ou agendar seu momento de relaxamento.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-10">
+                <div class="lg:w-1/2 fade-in">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="nome" class="block text-sm font-medium text-gray-700 mb-1">Nome Completo</label>
+                                <input type="text" id="nome" name="nome" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-[#6B8E23] focus:border-[#6B8E23]">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-[#6B8E23] focus:border-[#6B8E23]">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="telefone" class="block text-sm font-medium text-gray-700 mb-1">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-[#6B8E23] focus:border-[#6B8E23]">
+                        </div>
+                        <div>
+                            <label for="servico" class="block text-sm font-medium text-gray-700 mb-1">Serviço de Interesse</label>
+                            <select id="servico" name="servico" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-[#6B8E23] focus:border-[#6B8E23]">
+                                <option value="">Selecione um serviço</option>
+                                <option value="facial">Tratamentos Faciais</option>
+                                <option value="massagem">Massoterapia</option>
+                                <option value="holisticas">Terapias Holísticas</option>
+                                <option value="corporal">Tratamentos Corporais</option>
+                                <option value="pedras">Terapia com Pedras Quentes</option>
+                                <option value="hidro">Hidroterapia</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="mensagem" class="block text-sm font-medium text-gray-700 mb-1">Mensagem</label>
+                            <textarea id="mensagem" name="mensagem" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-[#6B8E23] focus:border-[#6B8E23]"></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full bg-[#6B8E23] hover:bg-[#556B2F] text-white font-medium py-3 px-6 rounded-md transition duration-300">
+                                Enviar Mensagem
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="lg:w-1/2 fade-in">
+                    <div class="bg-[#F5F5DC] p-6 rounded-lg h-full">
+                        <h3 class="text-xl font-bold text-[#6B8E23] mb-4">Nossa Localização</h3>
+                        <div class="aspect-w-16 aspect-h-9 mb-6 rounded-lg overflow-hidden">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.075426745292!2d-46.6534265844076!3d-23.565734367638793!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%201000%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2001310-100!5e0!3m2!1spt-BR!2sbr!4v1620000000000!5m2!1spt-BR!2sbr" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="text-[#6B8E23] text-xl mr-4 mt-1">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Endereço</h4>
+                                    <p class="text-gray-600">Avenida Paulista, 1000 - Bela Vista, São Paulo - SP, 01310-100</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="text-[#6B8E23] text-xl mr-4 mt-1">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Telefone</h4>
+                                    <p class="text-gray-600">(11) 9999-9999</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="text-[#6B8E23] text-xl mr-4 mt-1">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">E-mail</h4>
+                                    <p class="text-gray-600">contato@luminaspa.com.br</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="text-[#6B8E23] text-xl mr-4 mt-1">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Horário de Funcionamento</h4>
+                                    <p class="text-gray-600">Segunda a Sexta: 9h às 20h<br>Sábado: 9h às 18h<br>Domingo: 10h às 15h</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#6B8E23] text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Lumina Spa & Estética</h3>
+                    <p class="text-[#F5F5DC]">Bem-estar que vem da natureza, cuidados que vêm do coração.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Serviços</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-[#F5F5DC] hover:text-white">Tratamentos Faciais</a></li>
+                        <li><a href="#" class="text-[#F5F5DC] hover:text-white">Massoterapia</a></li>
+                        <li><a href="#" class="text-[#F5F5DC] hover:text-white">Terapias Holísticas</a></li>
+                        <li><a href="#" class="text-[#F5F5DC] hover:text-white">Hidroterapia</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Links Úteis</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#faq" class="text-[#F5F5DC] hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="text-[#F5F5DC] hover:text-white">Política de Privacidade</a></li>
+                        <li><a href="#" class="text-[#F5F5DC] hover:text-white">Termos de Serviço</a></li>
+                        <li><a href="#contato" class="text-[#F5F5DC] hover:text-white">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Redes Sociais</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-2xl text-[#F5F5DC] hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-2xl text-[#F5F5DC] hover:text-white"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-2xl text-[#F5F5DC] hover:text-white"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="text-2xl text-[#F5F5DC] hover:text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="font-bold mb-2">Assine nossa Newsletter</h4>
+                        <div class="flex">
+                            <input type="email" placeholder="Seu e-mail" class="px-3 py-2 text-gray-800 rounded-l-md w-full">
+                            <button class="bg-[#556B2F] hover:bg-[#3a4a1f] px-4 py-2 rounded-r-md">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-[#556B2F] mt-10 pt-6 text-center text-[#F5F5DC]">
+                <p>&copy; 2023 Lumina Spa & Estética. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.classList.remove('transform', 'rotate-180');
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.classList.add('transform', 'rotate-180');
+                }
+            });
+        });
+
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('load', fadeInOnScroll);
+        window.addEventListener('scroll', fadeInOnScroll);
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!document.getElementById('mobile-menu').classList.contains('hidden')) {
+                        document.getElementById('mobile-menu').classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
